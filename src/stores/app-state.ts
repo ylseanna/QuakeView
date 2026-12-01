@@ -92,7 +92,7 @@ export type AppActions = {
   };
 };
 
-export type AppStateStore = AppState & AppActions;
+export type AppStateStore = AppState & AppActions & { reset: () => void };
 
 export const defaultInitState: AppState = {
   appInterface: {
@@ -120,8 +120,11 @@ export const defaultInitState: AppState = {
 export const createAppStore = (initState: AppState = defaultInitState) => {
   return createStore<AppStateStore>()(
     persist(
-      immer((set) => ({
+      immer((set, store) => ({
         ...initState,
+        reset: () => {
+          set((state) => (state = { ...state, ...initState }));
+        },
         appInterfaceActions: {
           viewActions: {
             toggleMapToolsVisible: () =>

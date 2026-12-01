@@ -124,7 +124,7 @@ export type ProjectActions = {
   };
 };
 
-export type ProjectStore = ProjectState & ProjectActions;
+export type ProjectStore = ProjectState & ProjectActions & { reset: () => void };
 
 export const defaultInitState: ProjectState = {
   sessionInterface: {
@@ -178,12 +178,15 @@ export const defaultInitState: ProjectState = {
 };
 
 export const createProjectStore = (
-  initState: ProjectState = defaultInitState,
+  initState: ProjectState  = defaultInitState ,
 ) => {
   return createStore<ProjectStore>()(
     persist(
       immer((set) => ({
         ...initState,
+        reset: () => {
+          set((state) => (state = { ...state, ...initState }));
+        },
         interfaceActions: {
           setPickable: (value) =>
             set((state) => {

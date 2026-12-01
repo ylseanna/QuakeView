@@ -1,6 +1,13 @@
 "use client";
 
-import { Box, IconButton, Paper, Typography, useTheme } from "@mui/material";
+import {
+  Box,
+  Button,
+  IconButton,
+  Paper,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import { useProjectStore } from "@/providers/project-store-provider";
 import { JSONTree } from "react-json-tree";
 import { ScrollBarStyling } from "../custom/scrollbar-styling";
@@ -8,8 +15,17 @@ import { useCatalogData } from "../data/use-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "mdi-material-ui";
+import { Delete } from "@mui/icons-material/index";
 
 export default function DebugWindow() {
+  // reset stores
+
+  const resetAppStore = useAppStateStore((state) => state.reset);
+  const resetProjectStore = useProjectStore((state) => state.reset);
+  // const resetDataStore = useDataStore((state) => state.reset);
+
+  // other interface functions
+
   const { sessionInterface, GPUfiltering, dataSources } = useProjectStore(
     (state) => state,
   );
@@ -90,24 +106,32 @@ export default function DebugWindow() {
         }}
       >
         <Typography variant="inherit">-- Debug window --</Typography>
-
         <Typography variant="inherit" sx={{ mt: 2 }}>
           - Global App State -
         </Typography>
         <JSONTree data={appInterface} theme={JSONTheme} hideRoot />
-
-        <Typography variant="inherit" sx={{ mt: 2 }}>
+        <Button
+          variant="outlined"
+          color="error"
+          size="small"
+          onClick={() => resetAppStore()}
+          startIcon={<Delete />}
+          sx={{ mt: 1 }}
+        >
+          Clear Global App State
+        </Button>
+        <Typography variant="inherit" sx={{ mt: 1 }}>
           - Project State -
         </Typography>
 
-        <Typography variant="inherit" sx={{ mt: 2 }}>DataSources:</Typography>
+        <Typography variant="inherit" sx={{ mt: 2 }}>
+          DataSources:
+        </Typography>
         <JSONTree data={dataSources} theme={JSONTheme} hideRoot />
-
         <Typography variant="inherit" sx={{ mt: 2 }}>
           SessionInterface:
         </Typography>
         <JSONTree data={sessionInterface} theme={JSONTheme} hideRoot />
-
         <Typography variant="inherit" sx={{ mt: 2 }}>
           GPUfiltering:
         </Typography>
@@ -138,6 +162,16 @@ export default function DebugWindow() {
             ) : null;
           })}
         </Box>
+        <Button
+          variant="outlined"
+          color="error"
+          size="small"
+          onClick={() => resetProjectStore()}
+          startIcon={<Delete />}
+          sx={{ mt: 1 }}
+        >
+          Clear Project State
+        </Button>
       </Box>
     </Paper>
   );

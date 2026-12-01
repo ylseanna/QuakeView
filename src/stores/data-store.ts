@@ -28,7 +28,7 @@ export type DataActions = {
   removeData: (id: string) => void;
 };
 
-export type DataStore = DataState & DataActions;
+export type DataStore = DataState & DataActions & { reset: () => void };
 
 export const defaultInitState: DataState = { data: {}, allIDs: [] };
 
@@ -36,6 +36,9 @@ export const createDataStore = (initState: DataState = defaultInitState) => {
   return createStore<DataStore>()(
     immer((set) => ({
       ...initState,
+      reset: () => {
+        set((state) => (state = { ...state, ...initState }));
+      },
       addData: (id, data, addedVars, dataBounds, extent, filters) =>
         set((state) => {
           state.data[id] = {
