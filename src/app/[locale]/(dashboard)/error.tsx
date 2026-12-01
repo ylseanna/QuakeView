@@ -43,6 +43,8 @@ export default function Error({
       <Button
         sx={{ mt: 2 }}
         variant="outlined"
+        color="error"
+        size="small"
         onClick={
           // Attempt to recover by trying to re-render the segment
           () => reset()
@@ -56,7 +58,6 @@ export default function Error({
         size="small"
         onClick={() => resetAppStore()}
         startIcon={<Delete />}
-        sx={{ mt: 1 }}
       >
         Clear Global App State
       </Button>
@@ -66,7 +67,6 @@ export default function Error({
         size="small"
         onClick={() => resetProjectStore()}
         startIcon={<Delete />}
-        sx={{ mt: 1 }}
       >
         Clear Project State
       </Button>
