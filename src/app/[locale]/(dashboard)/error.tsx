@@ -3,6 +3,9 @@
 import { Button, Box, Typography } from "@mui/material";
 import { Alert } from "mdi-material-ui";
 import { useEffect } from "react";
+import { useAppStateStore } from "../../../providers/app-state-provider";
+import { useProjectStore } from "../../../providers/project-store-provider";
+import { Delete } from "@mui/icons-material/index";
 
 export default function Error({
   error,
@@ -15,6 +18,10 @@ export default function Error({
     // Log the error to an error reporting service
     console.error(error);
   }, [error]);
+
+  // reset stores
+  const resetAppStore = useAppStateStore((state) => state.reset);
+  const resetProjectStore = useProjectStore((state) => state.reset);
 
   return (
     <Box
@@ -42,6 +49,26 @@ export default function Error({
         }
       >
         Reset page
+      </Button>
+      <Button
+        variant="outlined"
+        color="error"
+        size="small"
+        onClick={() => resetAppStore()}
+        startIcon={<Delete />}
+        sx={{ mt: 1 }}
+      >
+        Clear Global App State
+      </Button>
+      <Button
+        variant="outlined"
+        color="error"
+        size="small"
+        onClick={() => resetProjectStore()}
+        startIcon={<Delete />}
+        sx={{ mt: 1 }}
+      >
+        Clear Project State
       </Button>
     </Box>
   );
