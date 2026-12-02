@@ -16,25 +16,22 @@ import {
 import { generateDataSourceMapLayers } from "./generate-datasource-layers";
 import MapToolTip from "./map-tooltip";
 import { useProjectStore } from "@/providers/project-store-provider";
-import {
-  ScatterplotLayer,
-} from "deck.gl";
+import { ScatterplotLayer } from "deck.gl";
 import { DataFilterExtensionProps } from "@deck.gl/extensions";
 import { useCatalogData } from "../data/use-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
-import { useCentroids, useExtentPolygons, useExtents } from "./use-extents";
+import { useCentroids, useExtents } from "./use-extents";
 
 import {
   BOTTOMBAR_HEIGHT,
   DRAWER_HEIGHT,
 } from "../interface/bottom-bar/bottom-bar";
-import { useKeyDown } from "@react-hooks-library/core";
+import { useKeyDown, useKeyPressed } from "@react-hooks-library/core";
 import { useDepthIndicatorLayers } from "./3D-layers/use-depth-indicator-layers";
 import { useFullExtentIndicatorLayers } from "./3D-layers/use-full-extent-indicator-layers";
 import { useGeoExtentIndicatorLayers } from "./3D-layers/use-geo-extent-indicator-layers";
 
-import { useGroundPlaneIndicatorLayers } from './3D-layers/use-ground-plane-indicator-layers';
-
+import { useGroundPlaneIndicatorLayers } from "./3D-layers/use-ground-plane-indicator-layers";
 
 export default function ThreeDDeckGLView() {
   const mapContainer = useRef<HTMLElement>(null);
@@ -69,6 +66,50 @@ export default function ThreeDDeckGLView() {
   useKeyDown(["PageUp"], (e) => {
     setElevationOffset(Math.round((elevationOffset + 0.1) * 10) / 10);
     e.preventDefault();
+  });
+
+  const {
+    appInterface: { views },
+    appInterfaceActions: { viewActions },
+  } = useAppStateStore((state) => state);
+
+  useKeyPressed(["g"], (e) => {
+    if (e.target == document.getElementById("deckgl-wrapper")) {
+      viewActions.toggleThreeDGroundPlaneIndicatorsVisible();
+      e.preventDefault();
+    }
+  });
+  useKeyPressed(["e"], (e) => {
+    if (e.target == document.getElementById("deckgl-wrapper")) {
+      viewActions.toggleThreeDFullExtentIndicatorsVisible();
+      e.preventDefault();
+    }
+  });
+  useKeyPressed(["a"], (e) => {
+    if (e.target == document.getElementById("deckgl-wrapper")) {
+      if (
+        views.threeDDepthIndicatorsVisible &&
+        views.threeDGeoExtentIndicatorsVisible
+      ) {
+        viewActions.toggleThreeDGeoExtentIndicatorsVisible();
+        viewActions.toggleThreeDDepthIndicatorsVisible();
+      } else if (
+        views.threeDDepthIndicatorsVisible &&
+        !views.threeDGeoExtentIndicatorsVisible
+      ) {
+        viewActions.toggleThreeDDepthIndicatorsVisible();
+      } else if (
+        views.threeDGeoExtentIndicatorsVisible &&
+        !views.threeDDepthIndicatorsVisible
+      ) {
+        viewActions.toggleThreeDGeoExtentIndicatorsVisible();
+      } else {
+        viewActions.toggleThreeDGeoExtentIndicatorsVisible();
+        viewActions.toggleThreeDDepthIndicatorsVisible();
+      }
+
+      e.preventDefault();
+    }
   });
 
   const { data } = useCatalogData();
@@ -255,7 +296,13 @@ export default function ThreeDDeckGLView() {
           scrollZoom: { speed: 0.005, smooth: false },
           inertia: true,
         }}
-        layers={[...catalogLayers, ...depthIndicatorlayers, ...fullExtentIndicatorLayers, ...geoExtentIndicatorLayers, ...groundPlaneIndicatorLayers]}
+        layers={[
+          ...catalogLayers,
+          ...depthIndicatorlayers,
+          ...fullExtentIndicatorLayers,
+          ...geoExtentIndicatorLayers,
+          ...groundPlaneIndicatorLayers,
+        ]}
         initialViewState={initialViewState}
         style={{
           width: "100%",

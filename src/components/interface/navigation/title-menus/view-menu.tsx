@@ -48,38 +48,6 @@ export default function ViewMenu() {
     appInterfaceActions: { viewActions },
   } = useAppStateStore((state) => state);
 
-  useKeyPressed(["g"], (e) => {
-    viewActions.toggleThreeDGroundPlaneIndicatorsVisible();
-    e.preventDefault();
-  });
-  useKeyPressed(["e"], (e) => {
-    viewActions.toggleThreeDFullExtentIndicatorsVisible();
-    e.preventDefault();
-  });
-  useKeyPressed(["a"], (e) => {
-    if (
-      views.threeDDepthIndicatorsVisible &&
-      views.threeDGeoExtentIndicatorsVisible
-    ) {
-      viewActions.toggleThreeDGeoExtentIndicatorsVisible();
-      viewActions.toggleThreeDDepthIndicatorsVisible();
-    } else if (
-      views.threeDDepthIndicatorsVisible &&
-      !views.threeDGeoExtentIndicatorsVisible
-    ) {
-      viewActions.toggleThreeDDepthIndicatorsVisible();
-    } else if (
-      views.threeDGeoExtentIndicatorsVisible &&
-      !views.threeDDepthIndicatorsVisible
-    ) {
-      viewActions.toggleThreeDGeoExtentIndicatorsVisible();
-    } else {
-      viewActions.toggleThreeDGeoExtentIndicatorsVisible();
-      viewActions.toggleThreeDDepthIndicatorsVisible();
-    }
-
-    e.preventDefault();
-  });
 
   return (
     <PopupState variant="popover" popupId="view-popup-menu">
