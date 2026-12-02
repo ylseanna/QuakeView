@@ -1,18 +1,21 @@
+import { uniq } from "lodash";
+
 import { Extent } from "../custom/types";
 
 export type BoundsDict = { [variable: string]: [number, number] | null };
 
 export const combineBounds = (boundsDicts: BoundsDict[]) => {
-  console.log(boundsDicts);
-  return Object.fromEntries(
-    Object.keys(boundsDicts[0]).map((variable) => {
+  const allVariables = uniq(boundsDicts.map((o) => Object.keys(o)).flat());
+
+  const combinedBoundsDict = Object.fromEntries(
+    allVariables.map((variable) => {
       if (
         boundsDicts
-          .map((boundsDict) => boundsDict[variable]!)
-          .some((el) => el != null) &&
-        boundsDicts
           .map((boundsDict) => variable in boundsDict)
-          .every((el) => el)
+          .every((el) => el == true) &&
+        boundsDicts
+          .map((boundsDict) => boundsDict[variable]!)
+          .every((el) => el != null)
       ) {
         return [
           variable,
@@ -30,6 +33,8 @@ export const combineBounds = (boundsDicts: BoundsDict[]) => {
       }
     }),
   ) as BoundsDict;
+
+  return combinedBoundsDict;
 };
 
 export const combineExtents = (Extents: Extent[]) => {
