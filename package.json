@@ -51,7 +51,7 @@
     "@types/geojson": "^7946.0.16",
     "d3": "^7.9.0",
     "dayjs": "^1.11.19",
-    "deck.gl": "^9.2.10",
+    "deck.gl": "^9.4.2",
     "get-port-please": "^3.2.0",
     "humanize-plus": "^1.8.2",
     "immer": "^10.2.0",

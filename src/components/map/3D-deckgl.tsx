@@ -16,11 +16,12 @@ import {
 import { generateDataSourceMapLayers } from "./generate-datasource-layers";
 import MapToolTip from "./map-tooltip";
 import { useProjectStore } from "@/providers/project-store-provider";
-import { ScatterplotLayer } from "deck.gl";
-import { DataFilterExtensionProps } from "@deck.gl/extensions";
+import { GeoJsonLayer, ScatterplotLayer, TerrainLayer } from "deck.gl";
+import { DataFilterExtensionProps, MaskExtension } from "@deck.gl/extensions";
 import { useCatalogData } from "../data/use-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
 import { useCentroids, useExtents } from "./use-extents";
+import { TerrainLoader } from "@loaders.gl/terrain";
 
 import {
   BOTTOMBAR_HEIGHT,
@@ -287,6 +288,43 @@ export default function ThreeDDeckGLView() {
     viewStateMonitor && setThreeDViewState(viewStateMonitor);
   }, [viewStateMonitor]);
 
+  const terrainlayer = useMemo(() => {
+    if (extents["main"]) {
+      return new TerrainLayer({
+        id: "terrain",
+        elevationData: "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp",
+        texture:
+          "https://tiles.versatiles.org/tiles/satellite/{z}/{x}/{y}.webp",
+
+        loaders: [TerrainLoader],
+        elevationDecoder: {
+          rScaler: 256,
+          gScaler: 1,
+          bScaler: 1 / 256,
+          offset: -32768 - elevationOffset * 1000,
+        },
+        extent: [
+          extents["main"]![0],
+          extents["main"]![1],
+          extents["main"]![3],
+          extents["main"]![4],
+        ] as [number, number, number, number],
+        tileSize: 512,
+        refinementStrategy: "best-available",
+        visible: true,
+        fp64: true,
+        meshMaxError: 0,
+        tesselator: "martini",
+        getTranslation: [0, 0, elevationOffset],
+
+        opacity: 0.7,
+      });
+      console.log();
+    } else {
+      return undefined;
+    }
+  }, [elevationOffset, extents]);
+
   return (
     <>
       <DeckGL
@@ -302,6 +340,7 @@ export default function ThreeDDeckGLView() {
           ...fullExtentIndicatorLayers,
           ...geoExtentIndicatorLayers,
           ...groundPlaneIndicatorLayers,
+          terrainlayer,
         ]}
         initialViewState={initialViewState}
         style={{
