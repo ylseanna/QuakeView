@@ -5,8 +5,8 @@ import { orderBy } from "lodash";
 import { useEffect, useRef, useState } from "react";
 
 import { ColorMapping } from "@/components/interface/sidebars/formatting/color-mapping";
-import { useCatalogData } from "@/components/data/use-data";
-import { DataSource, DataSourceDataDescription } from "../../custom/types";
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
+import { DataSource, DataSourceDataDescription } from "../../data-sources/types";
 
 interface LegendElementProps {
   dataSource: DataSource;

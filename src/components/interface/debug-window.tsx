@@ -11,7 +11,7 @@ import {
 import { useProjectStore } from "@/providers/project-store-provider";
 import { JSONTree } from "react-json-tree";
 import { ScrollBarStyling } from "../custom/scrollbar-styling";
-import { useCatalogData } from "../data/use-data";
+import { useCatalogData } from "../data-sources/earthquake-catalog/use-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "mdi-material-ui";

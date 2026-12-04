@@ -12,8 +12,8 @@ import {
 } from "../../custom/accordion";
 import FilteringForm from "../../interface/sidebars/filtering/filtering-form";
 import { useEffect, useState } from "react";
-import { DataSource } from "../../custom/types";
-import { updatedMetaDataUrl } from "../data-source-query";
+import { DataSource } from "../../data-sources/types";
+import { updatedMetaDataUrl } from "@/components/data-sources/earthquake-catalog/query";
 import DataSourceFormattingForms from "../../interface/sidebars/formatting/formatting-forms";
 
 interface DataTabProps {

@@ -1,6 +1,6 @@
 import { uniq } from "lodash";
 
-import { Extent } from "../custom/types";
+import { Extent } from "./types";
 
 export type BoundsDict = { [variable: string]: [number, number] | null };
 
@@ -66,10 +66,3 @@ export const combineExtents = (Extents: Extent[]) => {
 
   return combinedExtent;
 };
-
-// const minY = Math.min(
-//           ...data.allIDs.map((id) => data.byID[id]!.bounds["mag"]![0]),
-//         );
-//         const maxY = Math.max(
-//           ...data.allIDs.map((id) => data.byID[id]!.bounds["mag"]![1]),
-//         );

@@ -1,8 +1,9 @@
 import { Color } from "@deck.gl/core";
 import * as d3 from "d3";
 
+import { Earthquake } from "../../../data-sources/earthquake-catalog/types";
 import { colormaps, colormaps_categorical } from "../../../map/crameri-colormaps";
-import { DataSourceColorFormatting, Earthquake } from "../../../custom/types";
+import { DataSourceColorFormatting } from "../../../data-sources/types";
 
 export const ColorMapping = (
   d: Earthquake,

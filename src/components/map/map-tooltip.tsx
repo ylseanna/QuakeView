@@ -2,10 +2,11 @@
 
 import { PickingInfo } from "@deck.gl/core";
 // import { useTranslations } from "next-intl";
-import { Earthquake, DataSourceDataDescription } from "../custom/types";
+import { DataSourceDataDescription } from "../data-sources/types";
 import { Grid, Paper, SxProps, Typography } from "@mui/material";
 import { useProjectStore } from "@/providers/project-store-provider";
 import { useMemo } from "react";
+import { Earthquake } from "../data-sources/earthquake-catalog/types";
 
 interface MapToolTipProps {
   pickingInfo: PickingInfo<Earthquake>;

@@ -19,7 +19,7 @@ import {
 import {
   DataSource,
   DataSourceDataDescription,
-} from "@/components/custom/types";
+} from "@/components/data-sources/types";
 import { useTranslations } from "next-intl";
 import {
   ChangeEvent,
@@ -29,16 +29,15 @@ import {
   useEffect,
   useState,
 } from "react";
-import { Check, CheckBox, Clear } from "@mui/icons-material";
+import { Clear } from "@mui/icons-material";
 import { useProjectStore } from "@/providers/project-store-provider";
-import { updatedMetaDataUrl } from "../data-source-query";
-import { Nuke, Numeric, Numeric0, NumericOff } from "mdi-material-ui";
+import { updatedMetaDataUrl } from "@/components/data-sources/earthquake-catalog/query";
+import { Nuke, Numeric, NumericOff } from "mdi-material-ui";
 import {
   datePlusTimeStringRequiredVars,
   dateTimeAsNumbersRequiredVars,
   dateTimeStringRequiredVars,
-} from "../../custom/constants";
-import { useCatalogData } from "../use-data";
+} from "@/components/custom/constants";
 
 export const fetchUpdatedMetadata = async (dataSource: DataSource) => {
   return await fetch(updatedMetaDataUrl(dataSource)).then((res) => res.json());

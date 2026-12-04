@@ -1,5 +1,5 @@
-import { dataSourceDataUrl } from "./data-source-query";
-import { DataSource } from "../custom/types";
+import { DataSource } from "../types";
+import { dataSourceDataUrl } from "./query";
 
 export type Cause = {
   code: number;

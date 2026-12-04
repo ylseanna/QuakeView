@@ -13,7 +13,7 @@ import {
   useTheme,
 } from "@mui/material";
 
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 import {
   SubAccordion,
   SubAccordionDetails,
@@ -22,10 +22,10 @@ import {
 import { ChangeEvent, SyntheticEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 import HistogramSlider from "../../elements/histogram-slider";
-import{ useCatalogData } from "../../../data/use-data";
 import { useProjectStore } from "@/providers/project-store-provider";
 import { PickerValue } from "@mui/x-date-pickers/internals";
 import { Dayjs } from "dayjs";
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
 
 type FilteringOption = {
   variable: string;

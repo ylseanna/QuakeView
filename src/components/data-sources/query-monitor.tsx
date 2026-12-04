@@ -26,7 +26,7 @@ import {
   ChevronUp,
 } from "mdi-material-ui";
 import { usePathname } from "@/i18n/routing";
-import { Cause } from "./load-data";
+import { Cause } from "./earthquake-catalog/load-data";
 import { useEffect, useState } from "react";
 import { type QueryMonitor } from "@/stores/app-state";
 import * as Humanize from "humanize-plus";

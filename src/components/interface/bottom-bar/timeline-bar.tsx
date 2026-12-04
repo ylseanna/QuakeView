@@ -1,8 +1,8 @@
 import { Box, Paper, Slide, useTheme } from "@mui/material";
 
+import { useCatalogData } from "../../data-sources/earthquake-catalog/use-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
 import TimelineSlider from "../elements/timeline-slider";
-import { useCatalogData } from "../../data/use-data";
 
 export const DRAWER_HEIGHT = 200;
 export const BOTTOMBAR_HEIGHT = 48;

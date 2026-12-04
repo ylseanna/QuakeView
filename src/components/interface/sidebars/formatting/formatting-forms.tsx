@@ -5,7 +5,7 @@ import Tab from "@mui/material/Tab";
 import TabContext from "@mui/lab/TabContext";
 import TabList from "@mui/lab/TabList";
 import TabPanel from "@mui/lab/TabPanel";
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 import { useTranslations } from "next-intl";
 
 import { useState } from "react";

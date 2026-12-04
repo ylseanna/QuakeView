@@ -6,9 +6,10 @@ import dayjs from "dayjs";
 import { ChangeEventHandler, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
 
+import { Earthquake } from "@/components/data-sources/earthquake-catalog/types";
+import { useCatalogData } from "../../data-sources/earthquake-catalog/use-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
-import { useCatalogData } from "../../data/use-data";
-import { DataSource, Earthquake } from "../../custom/types";
+import { DataSource } from "../../data-sources/types";
 
 export default function HistogramSlider({
   id,

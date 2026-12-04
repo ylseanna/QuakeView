@@ -7,7 +7,7 @@ import {
 } from "@mui/icons-material";
 import { Box, Checkbox, Stack, Typography } from "@mui/material";
 
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 import { SubAccordion, SubAccordionSummary } from "../../../custom/accordion";
 import { useProjectStore } from "@/providers/project-store-provider";
 

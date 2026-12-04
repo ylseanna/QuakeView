@@ -6,9 +6,9 @@ import { useTranslations } from "next-intl";
 import dayjs from "dayjs";
 import { ChangeEvent, RefObject, useEffect, useState } from "react";
 
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
 import { useProjectStore } from "@/providers/project-store-provider";
 import { useAppStateStore } from "@/providers/app-state-provider";
-import { useCatalogData } from "@/components/data/use-data";
 import { usePathname } from "@/i18n/routing";
 
 export const DRAWER_HEIGHT = 200;

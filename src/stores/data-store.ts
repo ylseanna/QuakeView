@@ -1,7 +1,8 @@
 import { immer } from "zustand/middleware/immer";
 import { createStore } from "zustand/vanilla";
 
-import { DataSourceFiltering, Earthquake, Extent } from "../components/custom/types";
+import { Earthquake } from "@/components/data-sources/earthquake-catalog/types";
+import { DataSourceFiltering, Extent } from "../components/data-sources/types";
 
 export type DataState = {
   data: {

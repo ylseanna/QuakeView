@@ -4,8 +4,8 @@ import { bbox } from "@turf/bbox";
 import { Feature, GeoJsonProperties, Polygon } from "geojson";
 import { useMemo } from "react";
 
-import { useCatalogData } from "@/components/data/use-data";
-import { combineBounds } from "../data/catalog-util";
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
+import { combineBounds } from "@/components/data-sources/util";
 
 export function useExtentPolygons() {
   const { data } = useCatalogData();

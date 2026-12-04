@@ -17,8 +17,8 @@ import { useTranslations } from "next-intl";
 
 import { useProjectStore } from "@/providers/project-store-provider";
 import { useEffect } from "react";
-import { DataSource } from "../../custom/types";
-import { updatedMetaDataUrl } from "../data-source-query";
+import { DataSource } from "../../data-sources/types";
+import { updatedMetaDataUrl } from "@/components/data-sources/earthquake-catalog/query";
 import ParsingForm from "./parsing-options-form";
 import OtherOptionsForm from "./other-options-form";
 import CatalogOverview from "./catalog-overview";

@@ -3,16 +3,6 @@ import { TinyColor } from "mui-color-input";
 import { colormaps } from "../map/crameri-colormaps";
 import { colormaps_categorical } from "../map/crameri-colormaps";
 
-export type Earthquake = {
-  id: string;
-  dt: string;
-  t: number;
-  mag: number;
-  dep: number;
-  lon: number;
-  lat: number;
-  [key: string]: number | string;
-};
 
 export type DataSource = {
   internal_id: string;

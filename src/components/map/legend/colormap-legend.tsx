@@ -4,9 +4,9 @@ import { createRef, useCallback, useEffect, useLayoutEffect, useMemo, useRef, us
 // import { useTranslations } from "next-intl";
 import * as d3 from "d3";
 
-import { useCatalogData } from "@/components/data/use-data";
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
+import { DataSource } from "../../data-sources/types";
 import { colormaps } from "../crameri-colormaps";
-import { DataSource } from "../../custom/types";
 
 interface LegendElementProps {
   dataSource: DataSource;

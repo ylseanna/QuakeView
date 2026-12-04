@@ -7,7 +7,6 @@ import {
   Typography,
 } from "@mui/material";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { Folder } from "mdi-material-ui";
 import { getInitDataSource } from "./add-datasource";
 import { useProjectStore } from "@/providers/project-store-provider";

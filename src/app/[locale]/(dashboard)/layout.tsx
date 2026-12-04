@@ -28,7 +28,7 @@ import Sidebars from "@/components/interface/sidebars/sidebars";
 import Toolbar from "@/components/interface/toolbar";
 import Legend from "@/components/map/legend/legend";
 import { queryClient } from "@/providers/query-client";
-import QueryMonitor from "@/components/data/query-monitor";
+import QueryMonitor from "@/components/data-sources/query-monitor";
 import { useAppStateStore } from "@/providers/app-state-provider";
 import { useProjectStore } from "@/providers/project-store-provider";
 

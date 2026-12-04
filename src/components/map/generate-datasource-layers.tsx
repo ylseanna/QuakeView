@@ -3,7 +3,8 @@ import { LineLayer, ScatterplotLayer, ScatterplotLayerProps } from "@deck.gl/lay
 import { Color, LayerProps } from "@deck.gl/core";
 import * as d3 from "d3";
 
-import { DataSource, DataSourceColorFormatting, Earthquake } from "@/components/custom/types";
+import { Earthquake } from "../data-sources/earthquake-catalog/types";
+import { DataSource, DataSourceColorFormatting } from "@/components/data-sources/types";
 import { GPU_filtering, SessionInterface } from "@/stores/project-store";
 import { colormaps, colormaps_categorical } from "./crameri-colormaps";
 

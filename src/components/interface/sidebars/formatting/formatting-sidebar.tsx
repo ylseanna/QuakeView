@@ -1,9 +1,9 @@
 import { Typography } from "@mui/material";
 import { useTranslations } from "next-intl";
 
+import { useCatalogData } from "../../../data-sources/earthquake-catalog/use-data";
 import { useProjectStore } from "@/providers/project-store-provider";
 import SideDrawer from "@/components/custom/side-drawer";
-import { useCatalogData } from "../../../data/use-data";
 import DataSourceFormattingElement from "./formatting-element";
 
 export default function FormattingSidebar() {

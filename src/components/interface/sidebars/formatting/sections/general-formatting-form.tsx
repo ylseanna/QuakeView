@@ -13,7 +13,7 @@ import {
 
 import { styled } from "@mui/material/styles";
 
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 import { ChangeEvent } from "react";
 import { useTranslations } from "next-intl";
 import { useProjectStore } from "@/providers/project-store-provider";

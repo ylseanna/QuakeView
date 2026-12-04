@@ -1,7 +1,7 @@
 import { TinyColor } from "mui-color-input";
 import path from "path";
 
-import { DataSource, DataSourceFormatting, DataSourceMetaData } from "../../custom/types";
+import { DataSource, DataSourceFormatting, DataSourceMetaData } from "../../data-sources/types";
 
 export const getInitDataSource = async (filepath: string) => {
   const initDataSource = await fetch(

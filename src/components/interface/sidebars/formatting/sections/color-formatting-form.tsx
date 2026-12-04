@@ -22,7 +22,7 @@ import {
 } from "@mui/material";
 import { styled } from "@mui/material/styles";
 
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 import { ChangeEvent, SyntheticEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MuiColorInput, TinyColor } from "mui-color-input";
@@ -33,7 +33,7 @@ import {
 } from "../../../../map/crameri-colormaps";
 import { SwapHoriz } from "@mui/icons-material";
 import { useProjectStore } from "@/providers/project-store-provider";
-import { useCatalogData } from "../../../../data/use-data";
+import { useCatalogData } from "../../../../data-sources/earthquake-catalog/use-data";
 import { Dayjs } from "dayjs";
 import { PickerValue } from "@mui/x-date-pickers/internals";
 

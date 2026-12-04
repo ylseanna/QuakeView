@@ -3,14 +3,14 @@
 import {
   Extent,
   // EXTENT_JSON_CODEC,
-} from "@/components/custom/types";
+} from "@/components/data-sources/types";
 import { useKeyDown } from "@react-hooks-library/core";
 import "maplibre-gl/dist/maplibre-gl.css";
 
 import { useState } from "react";
 import ThreeDDeckGLView from "@/components/map/3D-deckgl";
 import { useProjectStore } from "@/providers/project-store-provider";
-import { useCatalogData } from "@/components/data/use-data";
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
 
 export default function Page() {
   const { dataSources } = useProjectStore((state) => state);

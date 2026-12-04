@@ -2,7 +2,7 @@
 
 import { Divider } from "@mui/material";
 
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 
 import ColorFormattingForm from "./sections/color-formatting-form";
 import GeneralFormattingForm from "./sections/general-formatting-form";

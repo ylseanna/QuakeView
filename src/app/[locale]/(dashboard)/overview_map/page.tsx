@@ -20,11 +20,9 @@ import {
 } from "@/components/interface/bottom-bar/bottom-bar";
 import { useMapStyle, useExtentLayers } from "@/components/map/use-map-style";
 import { useExtentPolygons } from "@/components/map/use-extents";
-import { useTheme } from "@mui/material/styles";
 
 export default function Page() {
   const [IsLoading, setIsLoading] = useState(true);
-  const theme = useTheme()
 
   const mapRef = createRef<MapRef>();
 
@@ -49,7 +47,7 @@ export default function Page() {
   const onMapLoad = () => {
     setIsLoading(false);
 
-    console.log(mapRef.current?.getMap());
+    // console.log(mapRef.current?.getMap());
 
     // if (mapRef.current) {
     //   graticuleRef.current = new GeoGrid({
@@ -135,6 +133,7 @@ export default function Page() {
       }}
       maxPitch={0}
       attributionControl={false}
+      debugPerformance={true}
     >
       <ScaleControl
         position="bottom-left"

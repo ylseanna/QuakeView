@@ -1,10 +1,9 @@
 "use client";
 
-import * as React from "react";
-import DataSelector from "@/components/data/source_selection/datasource-selector";
-import DataSourceBrowser from "@/components/data/source_selection/datasource-browser";
 import { Box, Container, useTheme } from "@mui/material";
 import { ScrollBarStyling } from "@/components/custom/scrollbar-styling";
+import DataSelector from "@/components/interface/source_selection/datasource-selector";
+import DataSourceBrowser from "@/components/interface/source_selection/datasource-browser";
 
 export default function Page() {
   const theme = useTheme();

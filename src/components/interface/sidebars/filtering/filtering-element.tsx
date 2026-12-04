@@ -3,7 +3,7 @@
 import { ExpandMore, ScatterPlot } from "@mui/icons-material";
 import { Box, Divider, Typography } from "@mui/material";
 
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 import {
   SubAccordion,
   SubAccordionDetails,

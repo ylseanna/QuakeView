@@ -27,8 +27,8 @@ import { useFormatter, useTranslations } from "next-intl";
 // import { Dispatch, SetStateAction, useCallback } from "react";
 
 import { useState } from "react";
-import { DataSource } from "../../custom/types";
-import { updatedMetaDataUrl } from "../data-source-query";
+import { DataSource } from "../../data-sources/types";
+import { updatedMetaDataUrl } from "@/components/data-sources/earthquake-catalog/query";
 import { DataGrid } from "@mui/x-data-grid";
 import { Folder } from "mdi-material-ui";
 import { useProjectStore } from "@/providers/project-store-provider";

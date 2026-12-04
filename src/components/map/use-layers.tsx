@@ -3,10 +3,11 @@ import { Color, LayerProps } from "@deck.gl/core";
 import { useMemo } from "react";
 import * as d3 from "d3";
 
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
+import { Earthquake } from "../data-sources/earthquake-catalog/types";
 import { useProjectStore } from "@/providers/project-store-provider";
-import { DataSource, DataSourceColorFormatting, Earthquake } from "@/components/custom/types";
+import { DataSourceColorFormatting } from "@/components/data-sources/types";
 import { colormaps, colormaps_categorical } from "./crameri-colormaps";
-import { useCatalogData } from "../data/use-data";
 import { usePathname } from "@/i18n/routing";
 
 const d3Color_to_deckGLColor = (color: d3.RGBColor) =>

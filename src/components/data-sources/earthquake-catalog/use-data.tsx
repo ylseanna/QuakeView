@@ -2,11 +2,12 @@ import { keepPreviousData, useQueries, UseQueryResult } from "@tanstack/react-qu
 import { useEffect, useMemo } from "react";
 
 import { useProjectStore } from "@/providers/project-store-provider";
+import { fetchData } from "../earthquake-catalog/load-data";
 import { useAppStateStore } from "@/providers/app-state-provider";
 import { QueryKeys } from "@/stores/app-state";
-import { DataSourceFiltering, Earthquake, Extent } from "../custom/types";
-import { combineBounds, combineExtents } from "./catalog-util";
-import { fetchData } from "./load-data";
+import { DataSourceFiltering, Extent } from "../types";
+import { combineBounds, combineExtents } from "../util";
+import { Earthquake } from "./types";
 
 export type DataQueryResponse = {
   data: Earthquake[];

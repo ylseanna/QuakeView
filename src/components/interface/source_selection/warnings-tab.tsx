@@ -4,9 +4,9 @@ import { Alert, Collapse, IconButton, Box, Typography } from "@mui/material";
 import AlertTitle from "@mui/material/AlertTitle";
 
 import { useState } from "react";
-import { useCatalogData } from "../use-data";
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
 import { ChevronDown } from "mdi-material-ui";
-import { DataSource } from "@/components/custom/types";
+import { DataSource } from "@/components/data-sources/types";
 
 function WarningEntry({
   warningTitle,

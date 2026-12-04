@@ -5,8 +5,8 @@ import { createStore } from "zustand/vanilla";
 import { MapViewState } from "deck.gl";
 import { merge } from "lodash";
 
-import { DataSourceColorFormatting, DataSourceDataDescription, DataSourceFormatting, DataSourceMetaData } from "../components/custom/types";
-import { DataSource } from "@/components/custom/types";
+import { DataSourceColorFormatting, DataSourceDataDescription, DataSourceFormatting, DataSourceMetaData } from "../components/data-sources/types";
+import { DataSource } from "@/components/data-sources/types";
 
 export type ProjectState = {
   sessionInterface: SessionInterface;

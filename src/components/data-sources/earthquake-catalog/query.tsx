@@ -1,4 +1,4 @@
-import { DataSource } from "../custom/types";
+import { DataSource } from "../types";
 
 export function dataSourceDataUrl(dataSource: DataSource) {
   const var_maps = Object.fromEntries(

@@ -6,12 +6,12 @@ import { OrthographicView, PickingInfo, ScatterplotLayer } from "deck.gl";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
 
+import { useCatalogData } from "@/components/data-sources/earthquake-catalog/use-data";
+import { Earthquake } from "@/components/data-sources/earthquake-catalog/types";
 import { useProjectStore } from "@/providers/project-store-provider";
 import { majorTickFormat, majorTickLocator, majorTimeBoundaryLocator, minorTimeFormat } from "@/components/custom/time-format";
 import MapToolTip from "@/components/map/map-tooltip";
 import { useStemPlotLayers } from "@/components/map/use-layers";
-import { useCatalogData } from "@/components/data/use-data";
-import { Earthquake } from "@/components/custom/types";
 import { ControllerOptions } from "@/components/map/types";
 // import { useKeyPressed } from "@react-hooks-library/core";
 
