@@ -1,25 +1,15 @@
-import combine from "@turf/combine";
 import { LayerSpecification, StyleSpecification } from "maplibre-gl";
-import mask from "@turf/mask";
-import { FeatureCollection, GeoJsonProperties, MultiPolygon } from "geojson";
 import { useMemo } from "react";
 
+import ocean_around_northamerica from "@/json/inverted_coastline_northamerica.geojson" with { type: "json" };
+import ocean_around_iceland from "@/json/inverted_coastline_iceland.geojson" with { type: "json" };
 import { useProjectStore } from "@/providers/project-store-provider";
-import { useCatalogData } from "@/components/data/use-data";
 import centralvolc from "@/json/centralvolc.geojson" with { type: "json" };
-import coastline from "@/json/coastline.geojson" with { type: "json" };
+// import coastline from "@/json/coastline.geojson" with { type: "json" };
 import all_countries from "@/json/countries.geojson" with { type: "json" };
 import calderas from "@/json/calderas.geojson" with { type: "json" };
 import joklar from "@/json/joklar.geojson" with { type: "json" };
 import { useExtentPolygons } from "./use-extents";
-
-const ocean = mask(coastline);
-
-const all_ocean = mask(
-  combine(
-    all_countries as FeatureCollection<MultiPolygon, GeoJsonProperties>,
-  ) as FeatureCollection<MultiPolygon>,
-);
 
 export const IcelandDEMStyle: StyleSpecification = {
   version: 8,
@@ -34,7 +24,7 @@ export const IcelandDEMStyle: StyleSpecification = {
     },
     ocean: {
       type: "geojson",
-      data: ocean,
+      data: ocean_around_iceland,
     },
     calderas: {
       type: "geojson",
@@ -117,7 +107,7 @@ export const USDEMStyle: StyleSpecification = {
     },
     ocean: {
       type: "geojson",
-      data: all_ocean,
+      data: ocean_around_northamerica,
     },
     countries: {
       type: "geojson",
